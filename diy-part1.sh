@@ -22,10 +22,9 @@ sudo rm -rf "/usr/local/share/boost"
 sudo rm -rf "$AGENT_TOOLSDIRECTORY"
 
 
-echo "src-git passwall_packages https://github.com/Openwrt-Passwall/openwrt-passwall-packages.git;main" >> "feeds.conf.default"
-echo "src-git passwall_luci https://github.com/Openwrt-Passwall/openwrt-passwall.git;main" >> "feeds.conf.default"
-echo 'src-git Openclash https://github.com/vernesong/OpenClash' >>feeds.conf.default
-# echo "src-git Mosdns https://github.com/QiuSimons/openwrt-mos" >> feeds.conf.default
-
-
+# Passwall feeds must sit at the top of feeds.conf.default so their newer
+# packages (hysteria, sing-box, ...) win over ImmortalWrt's bundled copies.
+sed -i '1i src-git passwall_luci https://github.com/Openwrt-Passwall/openwrt-passwall.git;main' feeds.conf.default
+sed -i '1i src-git passwall_packages https://github.com/Openwrt-Passwall/openwrt-passwall-packages.git;main' feeds.conf.default
+echo 'src-git timecontrol https://github.com/sirpdboy/luci-app-timecontrol.git' >> feeds.conf.default
 
