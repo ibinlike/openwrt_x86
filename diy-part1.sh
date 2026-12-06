@@ -22,9 +22,8 @@ sudo rm -rf "/usr/local/share/boost"
 sudo rm -rf "$AGENT_TOOLSDIRECTORY"
 
 
-# Passwall feeds must sit at the top of feeds.conf.default so their newer
-# packages (hysteria, sing-box, ...) win over ImmortalWrt's bundled copies.
-sed -i '1i src-git passwall_luci https://github.com/Openwrt-Passwall/openwrt-passwall.git;main' feeds.conf.default
-sed -i '1i src-git passwall_packages https://github.com/Openwrt-Passwall/openwrt-passwall-packages.git;main' feeds.conf.default
+# luci-app-homeproxy and sing-box come from ImmortalWrt's luci and packages
+# feeds. Do not prepend Openwrt-Passwall: its sing-box would replace
+# ImmortalWrt's, which is the core homeproxy on 25.12 is built against.
 echo 'src-git timecontrol https://github.com/sirpdboy/luci-app-timecontrol.git' >> feeds.conf.default
 

@@ -28,11 +28,3 @@ rm -rf feeds/luci/themes/luci-theme-argon
 git clone --depth 1 -b "$ARGON_THEME_REF" "$ARGON_THEME_REPO" feeds/luci/themes/luci-theme-argon
 rm -rf package/luci-app-argon-config
 git clone --depth 1 -b "$ARGON_CONFIG_REF" "$ARGON_CONFIG_REPO" package/luci-app-argon-config
-
-# Passwall's xray-core builds with the default Go (1.26), but current Xray
-# requires Go 1.27 and OpenWrt builds with GOTOOLCHAIN=local. ImmortalWrt's
-# own xray-core recipe pins golang1.27/host, so use that one instead.
-if [ -d feeds/packages/net/xray-core ]; then
-	./scripts/feeds uninstall xray-core
-	./scripts/feeds install -p packages xray-core
-fi
