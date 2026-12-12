@@ -22,8 +22,13 @@ sudo rm -rf "/usr/local/share/boost"
 sudo rm -rf "$AGENT_TOOLSDIRECTORY"
 
 
-# luci-app-homeproxy and sing-box come from ImmortalWrt's luci and packages
-# feeds. Do not prepend Openwrt-Passwall: its sing-box would replace
-# ImmortalWrt's, which is the core homeproxy on 25.12 is built against.
+# Append feeds so they cannot override ImmortalWrt packages of the same name.
+# Nikki (https://github.com/nikkinikki-org/OpenWrt-nikki) provides luci-app-nikki,
+# the nikki init scripts, and mihomo (mihomo-meta by default, mihomo-alpha as an
+# alternative). It targets OpenWrt >= 24.10 / firewall4 and builds against
+# ImmortalWrt's packages feed (yq, curl, golang). Openwrt-Passwall stays out:
+# mihomo does not need it, and prepending that feed would replace ImmortalWrt's
+# sing-box with Passwall's.
 echo 'src-git timecontrol https://github.com/sirpdboy/luci-app-timecontrol.git' >> feeds.conf.default
+echo 'src-git nikki https://github.com/nikkinikki-org/OpenWrt-nikki.git;main' >> feeds.conf.default
 
